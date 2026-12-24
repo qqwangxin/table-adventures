@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "id": "picnic",
+  "locale": "zh-CN",
+  "version": "1.0.0",
+  "characters": [
+    {
+      "id": "picnic.moss",
+      "role": "pet",
+      "rig": "bunny",
+      "color": "DA879A",
+      "name": "小桃",
+      "room": "窗边的小花园",
+      "theme": "爱听雨声的兔子，在想象中去河边野餐"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "picnic.river",
+      "owner": "picnic.moss",
+      "title": "去小河边野餐",
+      "goal": "从一滴雨到一个晚安故事，每次想起今天的一件小事。"
+    }
+  ],
+  "stories": [
+    {
+      "id": "picnic.river.1.story",
+      "chapter": "picnic.river",
+      "order": 1,
+      "cue": "窗外下雨时",
+      "reward": "picnic.river.1.reward",
+      "activity": "picnic.river.1.activity",
+      "speakerSlot": "pet",
+      "line": "嗒！我接到一滴小雨。它在我手上跳了一下！",
+      "translations": {
+        "en-US": "Plip! I caught a raindrop. It bounced on my paw!",
+        "es-MX": "¡Plin! Atrapé una gotita de lluvia. ¡Saltó en mi patita!",
+        "fr-FR": "Ploc ! J’ai attrapé une goutte. Elle a rebondi sur ma patte !",
+        "de-DE": "Plitsch! Ich habe einen Regentropfen gefangen. Er hüpft auf meiner Pfote!",
+        "pt-BR": "Plim! Peguei uma gotinha de chuva. Ela pulou na minha patinha!",
+        "ja-JP": "ぽつん！雨のしずくをつかまえたよ。手の上でぴょん！",
+        "ko-KR": "톡! 빗방울을 잡았어. 내 손에서 폴짝 뛰었어!",
+        "hi-IN": "टप! मैंने एक बूँद पकड़ ली। वो मेरे पंजे पर उछली!",
+        "ar": "طِق! أمسكتُ بقطرة مطر. قفزت فوق كفّي!"
+      }
+    },
+    {
+      "id": "picnic.river.2.story",
+      "chapter": "picnic.river",
+      "order": 2,
+      "cue": "在路上看见小水洼",
+      "reward": "picnic.river.2.reward",
+      "activity": "picnic.river.2.activity",
+      "speakerSlot": "pet",
+      "line": "小纸船，等等我！我们去小河那边野餐吧。",
+      "translations": {
+        "en-US": "Wait for me, little paper boat! Let’s have a picnic by the river.",
+        "es-MX": "¡Espérame, barquito de papel! Vamos de pícnic junto al río.",
+        "fr-FR": "Attends-moi, petit bateau en papier ! On va pique-niquer au bord de la rivière.",
+        "de-DE": "Warte auf mich, Papierboot! Wir machen ein Picknick am Fluss.",
+        "pt-BR": "Espere por mim, barquinho de papel! Vamos fazer um piquenique perto do rio.",
+        "ja-JP": "紙のお船、待って！川のそばでピクニックしよう。",
+        "ko-KR": "종이배야, 기다려! 강가로 소풍 가자.",
+        "hi-IN": "कागज़ की नाव, रुको तो! चलो नदी किनारे पिकनिक मनाएँ।",
+        "ar": "انتظرني يا قاربي الورقي! لنذهب في نزهة عند النهر."
+      }
+    },
+    {
+      "id": "picnic.river.3.story",
+      "chapter": "picnic.river",
+      "order": 3,
+      "cue": "出门前找帽子",
+      "reward": "picnic.river.3.reward",
+      "activity": "picnic.river.3.activity",
+      "speakerSlot": "pet",
+      "line": "咦，我的蝴蝶结飞起来了！原来是一只小蝴蝶呀。",
+      "translations": {
+        "en-US": "Oh, my bow flew away! It was a little butterfly all along.",
+        "es-MX": "¡Mi moño salió volando! Era una mariposita.",
+        "fr-FR": "Mon nœud s’envole ! C’était un petit papillon.",
+        "de-DE": "Meine Schleife fliegt weg! Das war ja ein kleiner Schmetterling.",
+        "pt-BR": "Meu lacinho saiu voando! Era uma borboletinha.",
+        "ja-JP": "あれ、リボンが飛んだ！ちょうちょだったんだね。",
+        "ko-KR": "어, 내 리본이 날아갔어! 작은 나비였구나.",
+        "hi-IN": "अरे, मेरा फीता उड़ गया! ये तो नन्ही तितली थी।",
+        "ar": "طار شريطي! لقد كان فراشة صغيرة."
+      }
+    },
+    {
+      "id": "picnic.river.4.story",
+      "chapter": "picnic.river",
+      "order": 4,
+      "cue": "收起野餐垫，准备回家",
+      "reward": "picnic.river.4.reward",
+      "activity": "picnic.river.4.activity",
+      "speakerSlot": "pet",
+      "line": "我把今天画进书里了。晚安，小河！晚安，小船！",
+      "translations": {
+        "en-US": "I drew our day in my book. Good night, river! Good night, little boat!",
+        "es-MX": "Dibujé nuestro día en mi libro. ¡Buenas noches, río! ¡Buenas noches, barquito!",
+        "fr-FR": "J’ai dessiné notre journée dans mon livre. Bonne nuit, la rivière ! Bonne nuit, petit bateau !",
+        "de-DE": "Ich habe unseren Tag ins Buch gemalt. Gute Nacht, Fluss! Gute Nacht, kleines Boot!",
+        "pt-BR": "Desenhei nosso dia no meu livro. Boa noite, rio! Boa noite, barquinho!",
+        "ja-JP": "今日のことを絵本に描いたよ。おやすみ、川さん！おやすみ、お船さん！",
+        "ko-KR": "오늘 하루를 책에 그렸어. 강아, 잘 자! 종이배야, 잘 자!",
+        "hi-IN": "मैंने अपनी किताब में आज की तस्वीर बनाई। शुभ रात्रि, नदी! शुभ रात्रि, नन्ही नाव!",
+        "ar": "رسمتُ يومنا في كتابي. تصبح على خير يا نهر! تصبح على خير يا قاربي!"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "picnic.river.1.reward",
+      "title": "第一滴雨",
+      "direction": "小水滴落到花盆旁",
+      "prop": "drop",
+      "motion": "drop"
+    },
+    {
+      "id": "picnic.river.2.reward",
+      "title": "纸船去旅行",
+      "direction": "小船轻轻向前滑",
+      "prop": "boat",
+      "motion": "boat"
+    },
+    {
+      "id": "picnic.river.3.reward",
+      "title": "会飞的蝴蝶结",
+      "direction": "蝴蝶掠过小兔的耳朵",
+      "prop": "butterfly",
+      "motion": "butterfly"
+    },
+    {
+      "id": "picnic.river.4.reward",
+      "title": "小河的晚安书",
+      "direction": "小兔翻开一页书",
+      "prop": "read",
+      "motion": "read"
+    }
+  ],
+  "activities": [
+    {
+      "id": "picnic.river.1.activity",
+      "toddler": "一起伸手接一滴想象的雨。",
+      "preschool": "轮流用手指敲出雨声，一次轻，一次响。"
+    },
+    {
+      "id": "picnic.river.2.activity",
+      "toddler": "用手掌比一比小船。",
+      "preschool": "告诉家长小船想把野餐篮送到哪里。"
+    },
+    {
+      "id": "picnic.river.3.activity",
+      "toddler": "和大人找找附近的一种颜色。",
+      "preschool": "轮流说出蝴蝶可以停在哪里。"
+    },
+    {
+      "id": "picnic.river.4.activity",
+      "toddler": "一起给小船说晚安。",
+      "preschool": "你说开头，家长说结尾，为小船编一个睡前故事。"
+    }
+  ]
+}

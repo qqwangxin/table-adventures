@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "zh-CN",
+  "name": "餐桌探险队",
+  "short_name": "餐桌探险",
+  "theme_color": "#d8ebf5",
+  "background_color": "#d8ebf5",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
