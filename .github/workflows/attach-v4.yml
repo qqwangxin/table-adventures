@@ -1,0 +1,36 @@
+name: Attach verified 4.0 downloads to the draft release
+on:
+  push:
+    branches: [downloads]
+    paths: ['.github/workflows/attach-v4.yml']
+
+permissions: {}
+
+jobs:
+  attach:
+    if: github.repository == 'qqwangxin/table-adventures' && github.event.before == '86078d2fd6b8c8f3b17632c9ab9ceead977bd7f4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download public packages at the fixed v4.0 commit and verify their hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/qqwangxin/table-adventures/86078d2fd6b8c8f3b17632c9ab9ceead977bd7f4/v4.0
+          for file in SHA256SUMS.txt Table-Adventures-Web-v4.0.zip Yaya-Breakfast-v4.0.apk Yaya-Breakfast-v4.0-lite.apk Yaya-Breakfast-v4.0.zip Yaya-iOS-4.0.zip
+          do
+            curl --fail --silent --show-error --retry 4 "$base/$file" -o "$file"
+          done
+          echo '9fefae4dc25c66af5e914d8cdc9d2e2191785c120ba19991387b85ee3c40c089  SHA256SUMS.txt' | sha256sum -c -
+          sha256sum --strict -c SHA256SUMS.txt
+      - name: Attach only to the existing v4.0 draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=qqwangxin/table-adventures
+          gh api "repos/$repo/releases/496372025" | jq -e '.tag_name == "v4.0" and .draft == true and (.assets | length) == 0'
+          gh release upload v4.0 --repo "$repo" Table-Adventures-Web-v4.0.zip Yaya-Breakfast-v4.0.apk Yaya-Breakfast-v4.0-lite.apk Yaya-Breakfast-v4.0.zip Yaya-iOS-4.0.zip SHA256SUMS.txt
