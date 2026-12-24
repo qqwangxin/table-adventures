@@ -1,4 +1,4 @@
-name: Attach verified 4.1 downloads to the draft release
+name: Refresh verified Web ZIP and checksum in the unpublished 4.1 draft
 on:
   push:
     branches: [downloads]
@@ -8,7 +8,7 @@ permissions: {}
 
 jobs:
   attach:
-    if: github.repository == 'qqwangxin/table-adventures' && github.event.before == 'f3a17dfcfa0b2c6ce9ce91fa4ae3c58cb4eecc51'
+    if: github.repository == 'qqwangxin/table-adventures' && github.event.before == 'b2192a10809f17a0d3aad489ab7ce23896ebee21'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -18,12 +18,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base=https://raw.githubusercontent.com/qqwangxin/table-adventures/f3a17dfcfa0b2c6ce9ce91fa4ae3c58cb4eecc51/v4.1
+          base=https://raw.githubusercontent.com/qqwangxin/table-adventures/0ccc814287e0d7f457bfa2d117b0d961bbcf27e4/v4.1
           for file in SHA256SUMS.txt Table-Adventures-Web-v4.1.zip Yaya-Breakfast-v4.1.apk Yaya-Breakfast-v4.1-lite.apk Yaya-Breakfast-v4.1.zip Yaya-iOS-4.1.zip
           do
             curl --fail --silent --show-error --retry 4 "$base/$file" -o "$file"
           done
-          echo 'e0a02471f9d058bb4b77d184fae776049c05310ff881540c31fc13ba8188bb0b  SHA256SUMS.txt' | sha256sum -c -
+          echo 'bad053ac2a0331bf23ef5486e35477c57031859bc4e1edbc5918adb1fccfcbc7  SHA256SUMS.txt' | sha256sum -c -
           sha256sum --strict -c SHA256SUMS.txt
       - name: Attach only to the existing v4.1 draft
         env:
@@ -32,5 +32,5 @@ jobs:
         run: |
           set -euo pipefail
           repo=qqwangxin/table-adventures
-          gh api "repos/$repo/releases/496397200" | jq -e '.tag_name == "v4.1" and .draft == true and (.assets | length) == 0'
-          gh release upload v4.1 --repo "$repo" Table-Adventures-Web-v4.1.zip Yaya-Breakfast-v4.1.apk Yaya-Breakfast-v4.1-lite.apk Yaya-Breakfast-v4.1.zip Yaya-iOS-4.1.zip SHA256SUMS.txt
+          gh api "repos/$repo/releases/496397200" | jq -e '.tag_name == "v4.1" and .draft == true and (.assets | length) == 6'
+          gh release upload v4.1 --repo "$repo" --clobber Table-Adventures-Web-v4.1.zip SHA256SUMS.txt
