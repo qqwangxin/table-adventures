@@ -1,6 +1,6 @@
 'use strict';
 // Cache just this edition's static game files. No personal data, documents or API traffic.
-const tag='yaya-iphone-e09a1e445b535a', files=["actors.js", "audio.js", "breakfast.js", "clay.js", "food.js", "game.js", "garden.css", "icon.png", "index.html", "install.js", "kitchen.js", "library.js", "manifest.webmanifest", "meals.js", "music.js", "narration.js", "progress.js", "rooms.js", "stage.js", "stories.js", "touch.png", "toys.js", "vendor/NOTICES.txt", "vendor/three-LICENSE.txt", "vendor/three.min.js", "words.js"];
+const tag='yaya-iphone-f21c32acac12d8', files=["actors.js", "audio.js", "breakfast.js", "clay.js", "food.js", "game.js", "garden.css", "gestures.js", "icon.png", "index.html", "install.js", "kitchen.js", "landscapes.js", "library.js", "manifest.webmanifest", "meals.js", "music.js", "narration.js", "progress.js", "rooms.js", "stage.js", "stories.js", "together.js", "touch.png", "toys.js", "vendor/NOTICES.txt", "vendor/three-LICENSE.txt", "vendor/three.min.js", "words.js"];
 const base=self.registration.scope;
 const keys=files.map(p=>new URL(p,base).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{

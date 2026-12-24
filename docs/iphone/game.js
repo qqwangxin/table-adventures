@@ -3,7 +3,12 @@
  const $=id=>document.getElementById(id),G=Growth,L=Library,F=Food,W=Words,A=BreakfastAudio,device=window.YayaNative;
  const M=MealTime,usual=()=>p[M.property('usual')],tables=()=>F.tables(p,M.active);
  const langIndex=L.langCodes.indexOf.bind(L.langCodes);
+ const J=Together,txt=k=>J.text(k,p.uiLocale);
  const icons={
+  trip:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3Q4 12 12 21Q20 12 12 3Z"/>',
+  heart:'<path d="M12 20.5C8 17 2 13 2 8a5.3 5.3 0 0 1 10-2 5.3 5.3 0 0 1 10 2c0 5-6 9-10 12.5Z" fill="#ff7285"/><path d="M5.7 8Q6 6 8 6" stroke="#fff"/>',
+  five:'<path d="M5 12V5.7a1.6 1.6 0 0 1 3.2 0V10 3.5a1.6 1.6 0 1 1 3.2 0V10 3a1.6 1.6 0 1 1 3.2 0V10 5a1.6 1.6 0 0 1 3.2 0v8l1.7-2.3C21.2 9 23 10.8 22 13l-3.4 5.6Q17 22 12 22q-7 0-7-10Z" fill="#ffc86b"/><path d="M8 14q4 0 5 3"/>',
+  fist:'<path d="M4 15Q2 13 2 10V8a2.3 2.3 0 0 1 4.6 0V5.9a2.3 2.3 0 0 1 4.6 0V5a2.3 2.3 0 1 1 4.6 0v1.1a2.3 2.3 0 0 1 4.6 0v5Q23 14 20 18l-3 3H8Z" fill="#89dcd3"/><path d="M6.6 8v3M11.2 6v5m4.6-5v5m4.6 0h-6c-4 0-3 5 1 5"/>',
   back:'<path d="m14.8 5-7 7 7 7"/>',next:'<path d="m9 5 7 7-7 7"/>',
   settings:'<path d="M4 7h5m5 0h6M4 17h9m5 0h2"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
   sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/>',
@@ -107,7 +112,7 @@
  const extra=(...nodes)=>$('extra').replaceChildren(...nodes.filter(Boolean));
  const top=(...nodes)=>$('right').replaceChildren(...nodes.filter(Boolean));
  function left(...nodes){
-   if(p.met&&mode!=='account'){
+   if(p.met&&!['account','connect','trip'].includes(mode)){
      const reset=iconButton('reload','restartMeal',()=>restartMeal());
      reset.id='restart';reset.title=t('restartMeal');
      if(p.uiLocale==='zh-CN'&&['meal','water','grown','rest','done','home','garden','tray'].includes(mode)){
@@ -158,6 +163,16 @@
    if(!opts.silent)say(key,who,args,opts);
  }
  function spotPos(list){
+   if(list[0]?.id==='touch'){
+     const m=list[0],b=$('touch-target');
+     if(b){
+       b.hidden=!m.ready||m.impact>=0&&m.impact<2.6;
+       if(!b.hidden){
+         b.style.left=Math.round(m.x)+'px';b.style.top=Math.round(m.y)+'px';
+       }
+     }
+     return;
+   }
    if(!list.length||!spotLayout.length)return;
    const width=$('game').clientWidth,height=$('game').clientHeight;
    // Measure before writing. Leave labels still during the camera's subtle idle movement.
@@ -209,7 +224,7 @@
    syncLocale();
    // The same plate is visible from the room, including after Back.
    const current=inMeal()||p.pending===G.today();
-   stage.show(mode,{slot:M.active,guide:guide().rig,days:p.days,foods:current?p.foods:usual(),plateTaken:current?p.plateTaken:{},
+   stage.show(mode,{country:J.active(),slot:M.active,guide:guide().rig,days:p.days,foods:current?p.foods:usual(),plateTaken:current?p.plateTaken:{},
      selected:selection,tray:tables().slice(page*4,page*4+4),replay:replayToken,slow:p.fast,...options});
  }
  function avatar(){
@@ -324,6 +339,9 @@
    guideKey=p.guide;previewing=false;
    cleanPhoto();show('home');left(avatar());top(lock());
    tags([cta('see',garden,'tag')]);greetingButton();
+   const trip=button(txt(J.active()),()=>windowTrip(J.active()),'trip-link','trip',txt('trip')+' · '+txt(J.active()));
+   trip.id='travel';$('retreat').append(trip);
+   extra(...gestureButtons());
    actions(cta(p.pending===G.today()?'returnMeal':'start',openTable));
    const prev=last();
    line('hello','host',{}, {silent:true,noSpeaker:true,force:true});
@@ -331,6 +349,58 @@
      if(prev)say(l=>W.phrase('dayline',p,l,{skill:skill(prev,l)}),'host',{}, {personal:true,scene:'dayline'});
      else say('hello','host');
    }
+ }
+ let view='home',connectMeal=false;
+ function windowTrip(id){
+   view=id;
+   show('trip',{country:id});
+   const go=by=>swipe(by);
+   arrows(go);back(()=>home(false));
+   const automatic=button(txt('auto'),()=>selectTrip('auto'),'mini','trip');
+   automatic.id='auto-trip';automatic.setAttribute('aria-pressed',J.pref==='auto'&&view===J.region()?'true':'false');
+   top(automatic);
+   const name=J.text(id,p.subtitleLocale);
+   line(()=>name,'host',{}, {silent:true,force:true,noSpeaker:true,sub:J.text('view'+id,p.subtitleLocale)});
+   say(lang=>J.text('view'+id,lang),'host',{}, {delay:460,personal:true});
+   extra(dots(J.countries.indexOf(id),J.countries.length));
+   actions(button(txt('here'),()=>selectTrip(view),'sun'));
+ }
+ function selectTrip(id){
+   const saved=J.choose(id);home(false);
+   if(!saved)flash(t('failed'));
+ }
+ function gestureButtons(active){
+   return ['heart','five','fist'].map(id=>{
+     const b=button('',()=>connect(id),'gesture '+id,id,txt(id));
+     b.dataset.gesture=id;b.title=txt(id);
+     if(active)b.setAttribute('aria-pressed',String(id===active));
+     return b;
+   });
+ }
+ function touchTarget(kind,contact){
+   const ring=button('',contact,'touch-ring','',txt(kind));
+   ring.id='touch-target';ring.hidden=true;ring.dataset.kind=kind;
+   $('spots').append(ring);
+ }
+ function withEncouragement(phrase){
+   const chosen=J.next(p);
+   return lang=>phrase(lang)+(chosen?(['zh-CN','ja-JP'].includes(lang)?'':' ')+J.text(chosen,lang):'');
+ }
+ function connect(kind){
+   if(busy||panel.open||!['meal','home','connect'].includes(mode))return;
+   if(mode!=='connect')connectMeal=mode==='meal';
+   show('connect',{atTable:connectMeal,kind,foods:connectMeal?p.foods:usual(),plateTaken:connectMeal?p.plateTaken:{}});
+   const leave=()=>{if(!checkDay(true))connectMeal?dining(false):home(false)};
+   back(leave,connectMeal?'returnMeal':'home');
+   extra(...gestureButtons(kind));
+   line(l=>J.text('ask'+kind,l),'host',{}, {force:true,personal:true});
+   touchTarget(kind,()=>{
+     if(mode!=='connect')return;
+     $('touch-target').hidden=true;stage.contact();A.stop();
+     A.fx(kind==='heart'?'bloom':kind==='five'?'pick':'hello');
+     const response=l=>J.text('got'+kind,l);
+     line(kind==='heart'?withEncouragement(response):response,'host',{}, {personal:true,force:true,delay:135});
+   });
  }
  function pickGuide(replace=false,quiet=false){
    previewing=replace;
@@ -447,7 +517,7 @@
      const order=meal.slice(nextDish).concat(meal.slice(0,nextDish));
      taste(order.find(available));
    }),done);
-   extra(any?cta('help',()=>pickTaste(true),'lite'):cta('see',arOpen,'lite'),any&&cta('story',()=>pickTaste(false),'lite','book'));
+   extra(any?cta('help',()=>pickTaste(true),'lite'):cta('see',arOpen,'lite'),any&&cta('story',()=>pickTaste(false),'lite','book'),gestureButtons()[0]);
  }
  // A preview uses the same choice as Growth.highFive, even when the next
  // milestone is several breakfasts away. An already cared-for day is a rerun.
@@ -549,6 +619,7 @@
  }
  function water(){
    show('water');back(()=>home(false));line(p.rerun===G.today()?'waterAgain':'thirst','host',{}, {public:true});
+   touchTarget('five',highFive);
    actions(cta('water',highFive),cta('quiet',()=>rest(false),'ghost'));
  }
  function highFive(){
@@ -794,7 +865,8 @@
  function swipe(by){
    if(panel.open)return;
    const rotate=(list,id)=>list[(list.findIndex(c=>c.id===id)+by+list.length)%list.length]?.id;
-   if(mode==='guide'){guideKey=rotate(L.members('host'),guideKey);pickGuide(previewing)}
+   if(mode==='trip')windowTrip(J.countries[(J.countries.indexOf(view)+by+J.countries.length)%J.countries.length]);
+   else if(mode==='guide'){guideKey=rotate(L.members('host'),guideKey);pickGuide(previewing)}
    else if(mode==='tray'){page=(page+by+4)%4;tray(false)}
    else if(mode==='memory'){const list=past();showShelf(L.live(rotate(list,bookPage.id)),by);return}
    else if(mode==='play'){const list=past();if(list.length)play(list.find(s=>s.id===rotate(list,shownStory.id)),returnPlay)}
@@ -803,6 +875,7 @@
  }
  function tap(action,long,coords){
    if(panel.open||!stage)return;
+   if(mode==='connect'||mode==='trip')return;
    const [type,id]=action.split(':');
    if(mode==='place'){placeTarget(coords);return}
    if(mode==='ar'&&trackingLost){flash(t('surfaceLost'));return}
@@ -991,7 +1064,32 @@
  function answerHello(){
    if(busy||panel.open)return;
    cancelGreeting();A.stop();stage.greet();A.fx('hello');
-   line(l=>M.hello(currentCast(),l),'host',{}, {personal:true,force:true,delay:340});
+   line(withEncouragement(l=>M.hello(currentCast(),l)),'host',{}, {personal:true,force:true,delay:340});
+ }
+ function encouragement(){
+   const draft=new Set(J.read(p));
+   openPanel(txt('kind'),family,()=>{
+     content(msg(txt('tip'),'message'));
+     const list=node('div','encouragements');
+     const preview=id=>{A.stop();say(l=>J.text(id,l),'host',{}, {personal:true,sample:true,delay:50})};
+     const count=()=>{save.textContent=t('save')+' · '+draft.size};
+     const save=button('',()=>{
+       if(J.save(p,[...draft]))family();else flash(t('failed'));
+     },'strong');
+     save.id='encourage-save';
+     for(const id of J.ids){
+       const box=node('div','affirm-row');
+       const phrase=txt(id);
+       const field=toggle(phrase,draft.has(id),yes=>{if(yes)draft.add(id);else draft.delete(id);count()});
+       field.querySelector('input').value=id;
+       box.append(field,button('',()=>preview(id),'icon','sound',t('sample')+' · '+phrase));
+       list.append(box);
+     }
+     const clear=button(txt('clear'),()=>{
+       draft.clear();list.querySelectorAll('input').forEach(e=>e.checked=false);count();
+     },'outline');
+     clear.id='encourage-clear';count();content(list);bar(clear,save);
+   });
  }
  function family(){
    openPanel(t('parents'),null,()=>{
@@ -999,6 +1097,7 @@
      content(msg(p.nickname+'　·　'+t('days')+'　·　'+(skill(last()||target())),'message'));
      row(t('restartMeal'),t('repick'),()=>restartMeal(family));
      row(t('profile'),p.nickname,()=>profile(false));
+     row(txt('kind'),J.read(p).length+' / 10',encouragement).id='encourage';
      row(t('language'),headline(p.voiceLocale),()=>language(false));
 
 
@@ -1094,7 +1193,7 @@
  function extensions(){
    openPanel(t('packs'),family,()=>{
      content(msg(local('只读入家长看过的 JSON 故事。角色使用本机模型，扩展包不能执行脚本或下载文件。','Only import trusted story JSON. Only built-in models and actions are supported.')));
-     row('Storybook · 4.0',String(window.BreakfastPack.stories.length),progressPanel);
+     row('Storybook · 4.1',String(window.BreakfastPack.stories.length),progressPanel);
      for(const item of customPacks)row(item.id+' · '+item.version,local('停用','Disable'),()=>{
        if(!confirm(local('停用此包并重新打开？已解锁的编号将保留。','Disable this pack and reopen? Earned IDs remain saved.')))return;
        try{localStorage.setItem(packKey,JSON.stringify(customPacks.filter(c=>c.id!==item.id)));location.reload()}catch{flash(t('failed'))}
@@ -1225,7 +1324,8 @@
    if(panel.open)return false;
    const oldDay=[p.pending,p.waterReady].some(day=>day&&day!==G.today());
    if(!oldDay&&!resuming&&!['home','account'].includes(mode))return false;
-   if(!refreshMeal())return false;
+   const changeScene=mode==='home'&&stage.country()!==J.active();
+   if(!refreshMeal()&&!changeScene)return false;
    if(panel.open)return true;
    if(!p.met){if(mode==='account'&&!$('welcome'))account();return false}
    home(false);return true;

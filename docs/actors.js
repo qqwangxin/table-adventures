@@ -564,7 +564,7 @@ window.Actors=(()=>{
        for(let k=-1;k<2;k++)ell(hand,handColor,k*.031,-.059+Math.abs(k)*.008,.01,.023,.035,.034);
      }
      const grip=bone(hand,0,-.043,.055);
-     a.arms.push({s,shoulder,elbow,hand,grip});
+     a.arms.push({s,shoulder,elbow,hand,grip,handColor});
      bake(hand);bake(elbow);bake(shoulder);
    }
  }
@@ -598,6 +598,7 @@ window.Actors=(()=>{
    if(a.tail){a.tail.rotation.z=.15+.213*Math.sin(t*(id==='posy'?3.1:4.9)+phase)+.25*joy;a.tail.rotation.y=.208*breath}
    for(const {hip,shin,s} of a.legs){hip.rotation.x=s*step*.76*walk+raise*2;shin.rotation.x=-Math.max(0,-s*step)*.62*walk;hip.position.y=(isHuman(id)?.365:.428)+raise}
    for(const {shoulder,elbow,hand,s} of a.arms){
+     hand.rotation.y=0;
      const right=s===1,open=right?wave:0,p=right?point:0,grab=!right?bite:0;
      shoulder.rotation.order='YXZ';elbow.rotation.order='ZXY';
      shoulder.rotation.z=s*((id==='posy'?.94:.34)+.052*breath+.16*Math.sin(t*1.52+s)*(!walk)+open*(id==='posy'?.93:1.72)+p*1.005+joy*1.18+.55*teach);

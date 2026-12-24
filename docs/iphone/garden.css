@@ -250,3 +250,31 @@ html[data-surface=tracked],html[data-surface=tracked] #game{background:transpare
 @media(min-aspect-ratio:6/5){#welcome{left:auto;right:3%;width:min(44%,440px);bottom:50%;transform:translateY(50%)}}
 
 #game[data-mode=account] #stage canvas{pointer-events:none}#panel .personal{background:#e0f0e9;padding:12px;border-radius:15px}#panel .personal summary{cursor:pointer;font-weight:700}
+/* The ring follows a hand in the 3D scene. No camera permission or gesture recognition. */
+#game[data-mode=connect] #veil,#game[data-mode=trip] #veil{background:linear-gradient(0deg,#142542ce,#1939568c 16%,transparent 34%)}
+#game[data-mode=trip] #sub{font-size:clamp(16px,4vw,21px);line-height:1.38;text-wrap:balance}
+#game[data-mode=trip] #topbar{justify-content:flex-end}
+#auto-trip[aria-pressed=true]::before{content:'✓';color:#167259}
+#retreat #travel{padding-inline:13px;font-size:clamp(14px,3.45vw,17px);color:#17655f}
+#retreat #travel svg{width:20px;height:20px}
+#game:is([data-mode=home],[data-mode=connect]) #extra{display:flex;gap:13px;justify-content:center;direction:ltr}
+#extra button.gesture{background:linear-gradient(#fffdf5,#fff3d9);border:1px solid #fff9d9;box-shadow:0 3px 0 #ac683f8f,0 6px 10px #5d332b27;width:48px;height:48px;min-height:44px;padding:8px}
+#extra .gesture svg{width:29px;height:29px;stroke-width:1.45}
+#extra .gesture.heart{color:#b4395b}
+#extra .gesture.five{color:#a2541b}
+#extra .gesture.fist{color:#177771}
+#extra button.gesture[aria-pressed=true]{background:#ffe19d;outline:3px solid #fff;outline-offset:2px}
+#game[data-mode=meal] #extra .gesture{height:44px;width:44px;align-self:center}
+#game[data-mode=connect] #extra{margin:7px auto 5px}
+#game[data-mode=connect] h1{text-wrap:balance;font-size:clamp(16px,4.1vw,22px)}
+#spots #touch-target{width:clamp(76px,23vw,118px);height:clamp(76px,23vw,118px);border:3px solid #fff9d9;padding:0;background:transparent;box-shadow:0 0 0 4px #f4aa3261,0 0 16px #ffffbe94,inset 0 0 10px #ffefa469;transition:none}
+#spots #touch-target::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:3px solid #fffbe4;animation:ripple 2s ease-out infinite;pointer-events:none}
+@keyframes ripple{from{transform:scale(.89);opacity:.96}to{transform:scale(1.31);opacity:0}}
+@media(prefers-reduced-motion:reduce){#spots #touch-target::before{animation:none}}
+.affirm-row{display:flex;align-items:center;padding:10px 12px;gap:12px;background:white;margin:6px 0;border:1px solid #daeae7;border-radius:16px}
+.affirm-row:has(:checked){border-color:#3c988a;background:#effcf2}
+#content .affirm-row .switch{flex-direction:row-reverse;gap:11px;line-height:1.53}
+#content .affirm-row .switch span{flex:1}
+.affirm-row .icon{background:#e0f2ee;color:#155953;box-shadow:none}
+@media(min-aspect-ratio:6/5){#game[data-mode=connect] #extra{margin:5px 0}}
+@media(max-height:690px){#extra button.gesture{height:44px;width:44px}#game[data-mode=connect] #bottom{gap:3px}}

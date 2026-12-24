@@ -19,7 +19,7 @@ window.Rooms=(()=>{
      if(dusk){hemi.intensity=1.34;rim.intensity=1.62;sun.intensity=2.05}
    }};
  }
- function sky(p,cold,home='',slot){
+ function sky(p,cold,home='',slot,country){
    const dusk=slot==='dinner',noon=slot==='lunch';
    const pups=home==='bree'||home==='pip',bear=home==='lili';
    let breeze=null;
@@ -50,9 +50,12 @@ window.Rooms=(()=>{
    ell(sun,halos,0,0,-.12,.93,.93,.2);
    const cloud=joint(group(g,0,0,-.5));
    for(let i=0;i<6;i++){
-     const X=-7+i*2.95,Y=3.1+(i*5%7)*.561,Z=-9.9+i*.158;
+     const X=-7+i*2.95,Y=country==='home'?3.1+(i*5%7)*.561:5.68+(i*5%7)*.31,Z=-9.9+i*.158;
      for(let j=-1;j<=1;j++)ell(cloud,dusk?0x8d83c2:cold?0xfff5ff:0xfffcdf,X+j*.46,Y-(j?.158:0),Z,.57,.23+(j?0:.21),.28);
    }
+   if(country!=='home'){
+     breeze=Landscapes.create(g,country,slot);
+   }else{
    for(let i=0;i<10;i++){
      const x=-12+i*2.61,z=-10+i%3*.73,h=2.22+((i*7)%5)*.48;
      if(cold){
@@ -127,6 +130,7 @@ window.Rooms=(()=>{
      box(house,0xb85948,.54,2.474,0,.251,.792,.27);
      for(let s of sides){box(house,0xfffaf0,.386*s,1.55,.77,.42,.48,.04);box(house,dusk?0xffda75:0x72aabc,.386*s,1.55,.798,.351,.401,.028)}
    }
+   }
    bake(g);bake(cloud);
    if(dusk)g.traverse(o=>{
      if(o.name==='Clay batch'&&o.parent!==cloud){
@@ -134,7 +138,7 @@ window.Rooms=(()=>{
        for(let i=0;i<colors.count;i++)colors.setXYZ(i,.25*colors.getX(i),.29*colors.getY(i),.58*colors.getZ(i)+.08);
      }
    });
-   g.traverse(o=>{o.castShadow=false;o.receiveShadow=false});return {cloud,sun,breeze};
+   g.traverse(o=>{o.castShadow=false;o.receiveShadow=false});return {cloud,sun,breeze,view:g.userData.windowView};
  }
  function crystal(p,x,y,z,h,r,c){
    const base=group(p,x,y,z);
@@ -150,10 +154,11 @@ window.Rooms=(()=>{
    }
    if(flat)fl.rotation.x=-pi/2;return bake(fl);
  }
- function furniture(id,slot='breakfast'){
+ function furniture(id,slot='breakfast',country='home'){
+   const trip=country!=='home';
    const annabelle=id==='annabelle',cold=id==='elara',pig=id==='posy',pup=id==='bree'||id==='pip';
    const root=group(),inside=group(root),wall=group(inside),floor=group(inside),sill=group(inside),decor=group(inside);
-   const {sun,cloud,breeze}=sky(root,cold||annabelle,id,slot);
+   const {sun,cloud,breeze,view}=sky(root,cold||annabelle,id,slot,country);
    const wood=annabelle?0xa46444:cold?0x8ac3ed:pig?0xf4cb8b:0xe7a767,trim=cold?0xd5f7ff:0xffe6ae,wallColor=annabelle?0xffd7a3:cold?0xbadcf7:pig?0xffeab4:pup?0xffdda4:0xcae2b5;
    const rugColor=annabelle?0xd75b86:cold?0x75c4f5:pig?0x9bce6d:pup?0x69c8c1:0xf3a774,band=annabelle?0x772850:cold?0x4d89ce:pig?0x62a377:pup?0x288c98:0xb67453;
    const floorA=cold?0xd7edff:0xffeacc,floorB=cold?0xbfdcf3:pig?0xf8cfab:0xf2cba0;
@@ -195,7 +200,7 @@ window.Rooms=(()=>{
    box(wall,wallColor,0,5.20,-3.26,10,1.3,.24);
    if(cold){
      for(const s of sides){
-       const frame=group(sill,1.352*s,1.341,-3.01);
+       const frame=group(sill,(trip?1.894:1.352)*s,1.341,-3.01);
        cyl(frame,0x82c3e2,0,1.723,0,.097,.123,3.42,7);
        cyl(frame,0xa6ddf7,0,.33,0,.115,.193,.655,7);
        cyl(frame,0x478cc6,0,.157,0,.205,.135,.312,7);
@@ -209,7 +214,7 @@ window.Rooms=(()=>{
      box(wall,trim,0,4.499,-3.105,4.6,.246,.267);
    }else{
      for(const s of sides){
-       box(wall,trim,s*.753,2.95,-3.06,.086,3.25,.169,.022);
+       if(!trip)box(wall,trim,s*.753,2.95,-3.06,.086,3.25,.169,.022);
        const curtain=group(wall,s*1.855,2.917,-2.89);
        for(let i=-2;i<=2;i++){
          const x=i*.16;
@@ -217,7 +222,7 @@ window.Rooms=(()=>{
        }
        ell(curtain,0xe98653,.092*s,-.39,.0,.32,.092,.179);
      }
-     box(wall,trim,0,2.685,-3.05,4.3,.093,.157,.02);
+     if(!trip)box(wall,trim,0,2.685,-3.05,4.3,.093,.157,.02);
      for(const s of sides){
        const vase=group(sill,s*1.383,1.347,-2.977);
        lathe(vase,s===1?0x6ac2d7:0xffbc56,0,0,0,[[0,0],[.104,0],[.15,.107],[.137,.176],[.065,.251],[.06,.286],[.077,.302]],'two');
@@ -226,7 +231,7 @@ window.Rooms=(()=>{
        }
      }
    }
-   const pendant=joint(group(root,0,cold?3.57:3.68,-2.95));
+   const pendant=joint(group(root,trip?-1.56:0,cold?3.57:3.68,-2.95));
    cyl(pendant,trim,0,.536,0,.011,.011,.87,7);
    if(annabelle){
      const light=group(pendant,0,-.231,0);
@@ -272,12 +277,12 @@ window.Rooms=(()=>{
    for(const item of [decor,wall,sill,shelf,hutch,table,floor,pendant])bake(item);
    wall.traverse(o=>o.castShadow=false);floor.traverse(o=>o.castShadow=false);
    const motes=joint(group(root));
-   const dust=Array.from({length:cold?31:10},(_,j)=>{
+   const dust=Array.from({length:trip?0:cold?31:10},(_,j)=>{
      const r=.015*(.5+(j%3)*.46);
      return ell(motes,cold?0xfffeff:0xffed92,0,0,-3.5-(j%4)*.233,r,r,r,'flat');
    });
    function tick(t,reduced){
-     cloud.position.x=.342*Math.sin(t*.129);breeze?.(t);
+     cloud.position.x=.342*Math.sin(t*.129);breeze?.(t,reduced);
      pendant.rotation.z=(reduced?.008:.058)*Math.sin(t*.95);pendant.rotation.y=(cold?.31:.08)*Math.sin(t*.76);
      sun.position.y=(slot==='dinner'?3.8:slot==='lunch'?3.61:5.363)+.087*Math.sin(t*.19);
      for(let i=0;i<dust.length;i++){
@@ -286,7 +291,7 @@ window.Rooms=(()=>{
        ob.scale.setScalar(.009+Math.sin(1.19*t+i)*.004);
      }
    }
-   return {root,cold,table,band,top,tick,slot};
+   return {root,cold,table,band,top,tick,slot,country,windowView(on){view?.(on);inside.visible=pendant.visible=motes.visible=!on}};
  }
  // A single circular pavilion. Each slot has a fixed world transform. The
  // camera turns and dollies inside it, and only nearby actors need rendering.
