@@ -5,7 +5,7 @@ from pathlib import Path
 import os,re
 from playwright.sync_api import sync_playwright
 out=Path(__file__).resolve().parent
-base=out.parents[1]
+base=out.parent
 origin='http://127.0.0.1:3197/'
 with sync_playwright() as kit:
  browser=kit.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--disable-dev-shm-usage'])
